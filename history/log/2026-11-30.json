@@ -1,0 +1,44 @@
+{
+  "week_start": "2026-11-30",
+  "entries": [
+    {
+      "date": "2026-12-04",
+      "window": "когда угодно",
+      "block": "kb",
+      "exercise": "Становая тяга с гирей 12 кг",
+      "planned": "до 1 × 6",
+      "done": 1,
+      "actual": "",
+      "felt": "",
+      "note": "",
+      "updated_at": "2026-12-04T11:43:02.725Z",
+      "device": "phone"
+    },
+    {
+      "date": "2026-12-04",
+      "window": "когда удобно",
+      "block": "push",
+      "exercise": "Отжимания от опоры (P1)",
+      "planned": "1 × 4–6",
+      "done": 1,
+      "actual": "",
+      "felt": "",
+      "note": "",
+      "updated_at": "2026-12-04T11:42:13.689Z",
+      "device": "phone"
+    },
+    {
+      "date": "2026-12-04",
+      "window": "утро",
+      "block": "mob",
+      "exercise": "Запястья и плечи",
+      "planned": "40 сек",
+      "done": 1,
+      "actual": "",
+      "felt": "",
+      "note": "",
+      "updated_at": "2026-12-04T11:42:13.046Z",
+      "device": "phone"
+    }
+  ]
+}
