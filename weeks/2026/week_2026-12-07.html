@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Неделя 28 · Закрепляем ритм (7–13 декабря)</title>
+<link rel="manifest" href="/push_pull-ups/manifest.json">
+<meta name="theme-color" content="#0e1217">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Push·Pull">
+<link rel="apple-touch-icon" href="/push_pull-ups/icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1217; --surface:#161d26; --card:#1b232e; --card-back:#1f2a37;
+    --border:#2c3a48; --accent:#4f9dd9; --accent-push:#e0a04e; --accent-mob:#a07fc4;
+    --text:#e6edf3; --text-muted:#8b9bab; --text-dim:#51606e;
+    --tag-bg:#202b38; --shadow:0 8px 32px rgba(0,0,0,0.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;padding:0 0 60px}
+  body{padding-bottom:env(safe-area-inset-bottom,16px)}
+  .back-link{display:inline-flex;align-items:center;gap:6px;padding:20px 24px 0;font-size:13px;color:var(--text-muted);text-decoration:none;font-weight:500;transition:color .2s}
+  .back-link{padding-top:max(20px,calc(env(safe-area-inset-top) + 8px))}
+  .back-link:hover{color:var(--accent)}
+  header{padding:16px 24px 0;text-align:center;position:relative}
+  header::after{content:'';display:block;width:60px;height:2px;background:var(--accent);margin:14px auto 0;border-radius:2px}
+  header h1{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,34px);font-weight:700;letter-spacing:-0.5px;color:var(--text)}
+  header p{margin-top:6px;color:var(--text-muted);font-size:13px;font-weight:300;letter-spacing:0.5px}
+  nav{display:flex;justify-content:center;gap:6px;padding:28px 20px 0;flex-wrap:wrap}
+  .nav-btn{background:var(--surface);border:1px solid var(--border);color:var(--text-muted);padding:9px 20px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;letter-spacing:0.3px}
+  .nav-btn.active{background:var(--accent);border-color:var(--accent);color:#0e1217}
+  .nav-btn:hover:not(.active){border-color:var(--accent);color:var(--accent)}
+  .section{display:none;padding:28px 16px 0;max-width:1100px;margin:0 auto}
+  .section.active{display:block}
+  .days-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+  @media (max-width:700px){.days-grid{grid-template-columns:1fr}}
+  .day-label{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--accent);text-align:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);letter-spacing:0.5px}
+  .day-sub{font-size:11px;color:var(--text-dim);display:block;margin-top:3px;font-weight:400}
+  .flip-wrap{margin-bottom:10px;cursor:pointer}
+  .flip-inner{position:relative;width:100%}
+  .card-front{width:100%;border-radius:14px;padding:14px 16px;border:1px solid var(--border);background:var(--card);position:relative;transition:border-color .2s,box-shadow .2s,transform .1s}
+  .card-back{display:none}
+  .flip-wrap:hover .card-front{border-color:var(--accent);box-shadow:0 0 0 1px #4f9dd933}
+  .flip-wrap:active .card-front{transform:scale(0.98)}
+  .card-front.opt{border-style:dashed;background:#171f29}
+  .opt-tag{display:inline-block;font-size:9px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:var(--text-dim);border:1px solid var(--border);border-radius:100px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+  .min-tag{display:inline-block;font-size:9px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:#0e1217;background:var(--accent);border-radius:100px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+  .new-tag{display:inline-block;font-size:9px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:#0e1217;background:var(--accent-push);border-radius:100px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+  .own-tag{display:inline-block;font-size:9px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:#0e1217;background:var(--accent-mob);border-radius:100px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+  #card-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  #card-modal.active{display:flex}
+  #card-modal-inner{background:var(--card-back);border:1px solid var(--border);border-radius:16px;padding:20px 20px 16px;width:min(360px,100%);max-height:80vh;overflow-y:auto;position:relative;box-shadow:0 24px 64px rgba(0,0,0,0.6);animation:modalIn .2s ease}
+  @keyframes modalIn{from{opacity:0;transform:scale(0.92) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  .modal-close{position:absolute;top:10px;right:12px;font-size:16px;cursor:pointer;color:var(--text-muted);background:none;border:none;line-height:1;padding:4px;transition:color .15s}
+  .modal-close:hover{color:var(--text)}
+  .meal-type{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim);font-weight:500;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .meal-type-dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0}
+  .dot-pull{background:#4f9dd9}
+  .dot-push{background:#e0a04e}
+  .dot-mob{background:#a07fc4}
+  .dot-cold{background:#5ec8d8}
+  .dot-steps{background:#6cc08b}
+  .dot-kb{background:#d97a6c}
+  .dot-rest{background:#51606e}
+  .meal-title{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:8px}
+  .meal-kcal{display:inline-block;font-size:12px;font-weight:500;color:var(--accent);background:var(--tag-bg);border:1px solid var(--border);padding:2px 9px;border-radius:100px}
+  .flip-hint{position:absolute;bottom:10px;right:12px;font-size:10px;color:var(--text-dim);display:flex;align-items:center;gap:3px}
+  .back-title{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:10px;font-weight:500}
+  .portion-row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--border);gap:8px}
+  .portion-row:last-child{border-bottom:none}
+  .portion-name{font-size:12.5px;color:var(--text);font-weight:400;flex:1;min-width:30%}
+  .portion-amount{font-size:12px;color:var(--accent);font-weight:500;text-align:right}
+  .recipe-divider{height:1px;background:var(--border);margin:12px 0 10px}
+  .recipe-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);font-weight:500;margin-bottom:8px}
+  .recipe-step{display:flex;gap:10px;margin-bottom:7px;align-items:flex-start}
+  .recipe-num{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--tag-bg);border:1px solid var(--accent);color:var(--accent);font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center}
+  .recipe-text{font-size:12.5px;line-height:1.6;color:var(--text);padding-top:1px}
+  .recipe-text strong{color:var(--accent-push);font-weight:500}
+  .recipe-text em{color:var(--accent);font-style:normal}
+  .recipe-note{font-size:12px;color:var(--text-muted);font-style:italic;margin-top:8px;line-height:1.5}
+  .info-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;margin-bottom:16px}
+  .info-card h2{font-family:'Playfair Display',serif;font-size:20px;color:var(--text);margin-bottom:6px}
+  .cook-block{margin-bottom:26px}
+  .cook-block h3{font-family:'Playfair Display',serif;font-size:16px;color:var(--accent-push);margin-bottom:10px}
+  .cook-step{display:flex;gap:14px;margin-bottom:12px;align-items:flex-start}
+  .step-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--tag-bg);border:1px solid var(--accent);color:var(--accent);font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center}
+  .step-text{font-size:13.5px;line-height:1.6;color:var(--text);padding-top:3px}
+  .step-text strong{color:var(--accent-push);font-weight:500}
+  .step-text em{color:var(--accent);font-style:normal}
+  .tip-box{background:#13202b;border:1px solid #25455a;border-radius:10px;padding:12px 16px;margin-top:10px;font-size:12.5px;color:var(--text-muted);line-height:1.6}
+  .tip-box::before{content:'💡 '}
+  .warn-box{background:#2a1c17;border:1px solid #6b3f2a;border-radius:10px;padding:12px 16px;margin-top:10px;font-size:12.5px;color:#e3c3ae;line-height:1.6}
+  .warn-box::before{content:'🛟 '}
+  .day-col.today .day-label{color:var(--accent-push)}
+  .today-badge{display:inline-block;font-size:9px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:#0e1217;background:var(--accent-push);border-radius:100px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+  .past-header{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-dim);font-weight:500;padding:24px 0 12px;border-top:1px solid var(--border);margin-top:8px;grid-column:1 / -1}
+  .day-col.past .day-label{color:var(--text-dim)}
+  .day-col.past .card-front{opacity:0.55}
+  .day-col.light .day-label{color:var(--accent-mob);border-bottom-color:var(--accent-mob)}
+  .light-banner{background:#231d2e;border:1px dashed var(--accent-mob);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:12px;color:#c9b8e6;line-height:1.55}
+  .light-banner strong{color:#ddccf2}
+  .week-banner{grid-column:1 / -1;background:#13202b;border:1px solid #25455a;border-radius:12px;padding:14px 16px;margin-bottom:6px;font-size:12.5px;color:var(--text-muted);line-height:1.6}
+  .week-banner strong{color:var(--accent)}
+  .stack-banner{grid-column:1 / -1;background:#221c2d;border:1px solid #4a3b63;border-radius:12px;padding:14px 16px;margin-bottom:6px;font-size:12.5px;color:#c9b8e6;line-height:1.6}
+  .stack-banner strong{color:var(--accent-mob)}
+  .cold-banner{grid-column:1 / -1;background:#102a30;border:1px solid #2a5560;border-radius:12px;padding:14px 16px;margin-bottom:6px;font-size:12.5px;color:#bfe6ec;line-height:1.6}
+  .cold-banner strong{color:#5ec8d8}
+  .steps-banner{grid-column:1 / -1;background:#14281f;border:1px solid #2a5a45;border-radius:12px;padding:14px 16px;margin-bottom:6px;font-size:12.5px;color:#c2e6cf;line-height:1.6}
+  .steps-banner strong{color:#6cc08b}
+  .kb-banner{grid-column:1 / -1;background:#2a1c19;border:1px solid #6b4038;border-radius:12px;padding:14px 16px;margin-bottom:6px;font-size:12.5px;color:#e8c8c0;line-height:1.6}
+  .health-banner{grid-column:1 / -1;background:#2a1c17;border:1px solid #6b3f2a;border-radius:12px;padding:14px 16px;margin-bottom:6px;font-size:12.5px;color:#e3c3ae;line-height:1.6}
+  .health-banner strong{color:#e0a04e}
+  .kb-banner strong{color:#d97a6c}
+  .ex-figure{display:flex;gap:22px;align-items:flex-end;justify-content:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px 14px;margin:4px 0 16px}
+  .ex-phase{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .ex-phase .cap{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-dim);text-align:center;max-width:180px;line-height:1.4}
+  .ex-figure svg{display:block;overflow:visible}
+  .ex-sub{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:500;margin:14px 0 7px}
+  #ptr{position:fixed;top:-76px;left:50%;transform:translateX(-50%);width:44px;height:76px;z-index:999;pointer-events:none;opacity:0}
+</style>
+</head>
+<body>
+
+<a class="back-link" href="../../index.html">← Все недели</a>
+<header>
+  <h1>Неделя 28 · Закрепляем ритм</h1>
+  <p>7–13 декабря 2026 · P1 / H0 / KB1</p>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showSection('days')">📅 Дни</button>
+  <button class="nav-btn" onclick="showSection('progress')">📈 Прогрессия</button>
+  <button class="nav-btn" onclick="showSection('tech')">🧰 Техника</button>
+</nav>
+<section class="section active" id="days">
+  <div class="days-grid">
+
+    <div class="week-banner">
+      <strong>Цель недели — одна короткая сессия.</strong> В день хорошего самочувствия выбери карточку текущего дня.
+      Одного подхода виса или отжиманий достаточно. По самочувствию добавь лёгкий подход по карточке гири и отметь его отдельно.
+      Пропущенные дни оставь в прошлом.
+    </div>
+
+    <div class="health-banner">
+      <strong>Если есть недомогание, отложи силовые до нормального самочувствия.</strong> Останови подход при боли. Для душа на этой неделе выбери тёплую воду.
+    </div>
+
+    <div class="kb-banner">
+      <strong>Гиревой трек отмечается отдельно.</strong> В пн, ср и пт — становая с 12 кг. В остальные дни — шарнир у стены без веса. Свинг на паузе.
+    </div>
+
+    <div class="steps-banner">
+      <strong>7 500 шагов — ориентир на день.</strong> Гуляй по самочувствию в комфортном темпе.
+    </div>
+
+    <div class="day-col" data-date="2026-12-07">
+      <div class="day-label">Понедельник, 7 декабря</div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-mob"></span>Утро · Разминка</div>
+          <div class="meal-title">Запястья и плечи</div><span class="meal-kcal">40 сек</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Запястья и плечи</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">40 сек</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Мягко разомни запястья. Потяни ладонь от себя и к себе по 15 секунд.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Добавь 10 секунд спокойных вращений плечами.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">По желанию начни с привычной йоги или тай-чи. Если утром пропустил разминку, сделай её перед силовым подходом.</div></div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-push"></span>Когда удобно · Отжимания</div>
+          <div class="meal-title">Отжимания от опоры (P1)</div><span class="meal-kcal">1 × 4–6</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Отжимания от опоры (P1)</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">1 × 4–6</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Разомни запястья. Поставь ладони на ширине плеч на высокую устойчивую опору или стену.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Держи корпус прямо. Опускай грудь к опоре, направляя локти под углом около 45°.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Выдыхай на подъёме. Закончи подход с запасом.</div></div>
+          <div class="recipe-note">Если тяжело, выбери стену и начни с четырёх повторов.</div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-kb"></span>Когда угодно · Гиря 12 кг</div>
+          <div class="meal-title">Становая тяга с гирей 12 кг</div><span class="meal-kcal">до 1 × 6</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Становая тяга с гирей 12 кг</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">до 1 × 6</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Поставь гирю между стопами. Отведи таз назад и возьмись за ручку двумя руками.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Толкнись стопами от пола и выпрямись. Веди гирю близко к ногам и держи спину нейтрально.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Отведи таз назад и мягко опусти гирю на пол. Остановись, если спина округляется или появляется боль.</div></div>
+          <div class="recipe-note">Если с весом тяжело, выбери шарнир у стены без гири.</div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-steps"></span>За день · Шаги</div>
+          <div class="meal-title">7 500 шагов</div><span class="meal-kcal">цель 7 500</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">7 500 шагов</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">ориентир 7 500</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Можно разделить прогулку на несколько коротких выходов.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Укажи фактическое число шагов, если оно известно.</div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="day-col" data-date="2026-12-08">
+      <div class="day-label">Вторник, 8 декабря</div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-mob"></span>Утро · Разминка</div>
+          <div class="meal-title">Запястья и плечи</div><span class="meal-kcal">40 сек</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Запястья и плечи</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">40 сек</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Мягко разомни запястья. Потяни ладонь от себя и к себе по 15 секунд.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Добавь 10 секунд спокойных вращений плечами.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">По желанию начни с привычной йоги или тай-чи. Если утром пропустил разминку, сделай её перед силовым подходом.</div></div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-pull"></span>Когда удобно · Турник</div>
+          <div class="meal-title">Вис на перекладине (H0)</div><span class="meal-kcal">1 × 10–15 сек</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Вис на перекладине (H0)</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">1 × 10–15 сек</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Возьмись за перекладину сверху на ширине плеч. Обхвати её большими пальцами.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Держи руки прямыми, опусти плечи от ушей и дыши ровно.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Если тяжело, оставь носки на полу или на устойчивой опоре. Сходи с перекладины плавно.</div></div>
+          <div class="recipe-note">Начни с 10 секунд. Закончи раньше, если хват ослаб.</div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-kb"></span>Когда угодно · Гиревой трек</div>
+          <div class="meal-title">Шарнир у стены без веса</div><span class="meal-kcal">1 × 8</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Шарнир у стены без веса</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">1 × 8</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Встань спиной к стене на небольшом расстоянии от неё. Стопы на ширине таза, колени мягкие.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Отведи таз назад до касания стены. Держи спину нейтрально.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Плавно выпрямись. При дискомфорте сократи амплитуду, при боли закончи подход.</div></div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-steps"></span>За день · Шаги</div>
+          <div class="meal-title">7 500 шагов</div><span class="meal-kcal">цель 7 500</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">7 500 шагов</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">ориентир 7 500</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Можно разделить прогулку на несколько коротких выходов.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Укажи фактическое число шагов, если оно известно.</div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="day-col" data-date="2026-12-09">
+      <div class="day-label">Среда, 9 декабря</div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-mob"></span>Утро · Разминка</div>
+          <div class="meal-title">Запястья и плечи</div><span class="meal-kcal">40 сек</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Запястья и плечи</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">40 сек</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Мягко разомни запястья. Потяни ладонь от себя и к себе по 15 секунд.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Добавь 10 секунд спокойных вращений плечами.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">По желанию начни с привычной йоги или тай-чи. Если утром пропустил разминку, сделай её перед силовым подходом.</div></div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-pull"></span>Когда удобно · Турник</div>
+          <div class="meal-title">Вис на перекладине (H0)</div><span class="meal-kcal">1 × 10–15 сек</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Вис на перекладине (H0)</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">1 × 10–15 сек</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Возьмись за перекладину сверху на ширине плеч. Обхвати её большими пальцами.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Держи руки прямыми, опусти плечи от ушей и дыши ровно.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Если тяжело, оставь носки на полу или на устойчивой опоре. Сходи с перекладины плавно.</div></div>
+          <div class="recipe-note">Начни с 10 секунд. Закончи раньше, если хват ослаб.</div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-kb"></span>Когда угодно · Гиря 12 кг</div>
+          <div class="meal-title">Становая тяга с гирей 12 кг</div><span class="meal-kcal">до 1 × 6</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Становая тяга с гирей 12 кг</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">до 1 × 6</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Поставь гирю между стопами. Отведи таз назад и возьмись за ручку двумя руками.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Толкнись стопами от пола и выпрямись. Веди гирю близко к ногам и держи спину нейтрально.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Отведи таз назад и мягко опусти гирю на пол. Остановись, если спина округляется или появляется боль.</div></div>
+          <div class="recipe-note">Если с весом тяжело, выбери шарнир у стены без гири.</div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-steps"></span>За день · Шаги</div>
+          <div class="meal-title">7 500 шагов</div><span class="meal-kcal">цель 7 500</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">7 500 шагов</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">ориентир 7 500</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Можно разделить прогулку на несколько коротких выходов.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Укажи фактическое число шагов, если оно известно.</div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="day-col" data-date="2026-12-10">
+      <div class="day-label">Четверг, 10 декабря</div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-mob"></span>Утро · Разминка</div>
+          <div class="meal-title">Запястья и плечи</div><span class="meal-kcal">40 сек</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Запястья и плечи</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">40 сек</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Мягко разомни запястья. Потяни ладонь от себя и к себе по 15 секунд.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Добавь 10 секунд спокойных вращений плечами.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">По желанию начни с привычной йоги или тай-чи. Если утром пропустил разминку, сделай её перед силовым подходом.</div></div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-pull"></span>Когда удобно · Турник</div>
+          <div class="meal-title">Вис на перекладине (H0)</div><span class="meal-kcal">1 × 10–15 сек</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Вис на перекладине (H0)</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">1 × 10–15 сек</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Возьмись за перекладину сверху на ширине плеч. Обхвати её большими пальцами.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Держи руки прямыми, опусти плечи от ушей и дыши ровно.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Если тяжело, оставь носки на полу или на устойчивой опоре. Сходи с перекладины плавно.</div></div>
+          <div class="recipe-note">Начни с 10 секунд. Закончи раньше, если хват ослаб.</div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-kb"></span>Когда угодно · Гиревой трек</div>
+          <div class="meal-title">Шарнир у стены без веса</div><span class="meal-kcal">1 × 8</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Шарнир у стены без веса</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">1 × 8</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Встань спиной к стене на небольшом расстоянии от неё. Стопы на ширине таза, колени мягкие.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Отведи таз назад до касания стены. Держи спину нейтрально.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Плавно выпрямись. При дискомфорте сократи амплитуду, при боли закончи подход.</div></div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-steps"></span>За день · Шаги</div>
+          <div class="meal-title">7 500 шагов</div><span class="meal-kcal">цель 7 500</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">7 500 шагов</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">ориентир 7 500</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Можно разделить прогулку на несколько коротких выходов.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Укажи фактическое число шагов, если оно известно.</div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="day-col" data-date="2026-12-11">
+      <div class="day-label">Пятница, 11 декабря</div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-mob"></span>Утро · Разминка</div>
+          <div class="meal-title">Запястья и плечи</div><span class="meal-kcal">40 сек</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Запястья и плечи</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">40 сек</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Мягко разомни запястья. Потяни ладонь от себя и к себе по 15 секунд.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Добавь 10 секунд спокойных вращений плечами.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">По желанию начни с привычной йоги или тай-чи. Если утром пропустил разминку, сделай её перед силовым подходом.</div></div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-push"></span>Когда удобно · Отжимания</div>
+          <div class="meal-title">Отжимания от опоры (P1)</div><span class="meal-kcal">1 × 4–6</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Отжимания от опоры (P1)</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">1 × 4–6</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Разомни запястья. Поставь ладони на ширине плеч на высокую устойчивую опору или стену.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Держи корпус прямо. Опускай грудь к опоре, направляя локти под углом около 45°.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Выдыхай на подъёме. Закончи подход с запасом.</div></div>
+          <div class="recipe-note">Если тяжело, выбери стену и начни с четырёх повторов.</div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-kb"></span>Когда угодно · Гиря 12 кг</div>
+          <div class="meal-title">Становая тяга с гирей 12 кг</div><span class="meal-kcal">до 1 × 6</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Становая тяга с гирей 12 кг</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">до 1 × 6</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Поставь гирю между стопами. Отведи таз назад и возьмись за ручку двумя руками.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Толкнись стопами от пола и выпрямись. Веди гирю близко к ногам и держи спину нейтрально.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Отведи таз назад и мягко опусти гирю на пол. Остановись, если спина округляется или появляется боль.</div></div>
+          <div class="recipe-note">Если с весом тяжело, выбери шарнир у стены без гири.</div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-steps"></span>За день · Шаги</div>
+          <div class="meal-title">7 500 шагов</div><span class="meal-kcal">цель 7 500</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">7 500 шагов</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">ориентир 7 500</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Можно разделить прогулку на несколько коротких выходов.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Укажи фактическое число шагов, если оно известно.</div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="day-col light" data-date="2026-12-12">
+      <div class="day-label">Суббота, 12 декабря<span class="day-sub">лёгкий день</span></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-mob"></span>Утро · Разминка</div>
+          <div class="meal-title">Запястья и плечи</div><span class="meal-kcal">40 сек</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Запястья и плечи</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">40 сек</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Мягко разомни запястья. Потяни ладонь от себя и к себе по 15 секунд.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Добавь 10 секунд спокойных вращений плечами.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">По желанию начни с привычной йоги или тай-чи. Если утром пропустил разминку, сделай её перед силовым подходом.</div></div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-push"></span>Когда удобно · Отжимания</div>
+          <div class="meal-title">Отжимания от опоры (P1)</div><span class="meal-kcal">1 × 3</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Отжимания от опоры (P1)</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">1 × 3</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Разомни запястья. Поставь ладони на ширине плеч на высокую устойчивую опору или стену.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Держи корпус прямо. Опускай грудь к опоре, направляя локти под углом около 45°.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Выдыхай на подъёме. Закончи подход с запасом.</div></div>
+          <div class="recipe-note">В лёгкий день можно сразу выбрать стену.</div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-kb"></span>Когда угодно · Гиревой трек</div>
+          <div class="meal-title">Шарнир у стены без веса</div><span class="meal-kcal">1 × 8</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Шарнир у стены без веса</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">1 × 8</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Встань спиной к стене на небольшом расстоянии от неё. Стопы на ширине таза, колени мягкие.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Отведи таз назад до касания стены. Держи спину нейтрально.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Плавно выпрямись. При дискомфорте сократи амплитуду, при боли закончи подход.</div></div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-steps"></span>За день · Шаги</div>
+          <div class="meal-title">7 500 шагов</div><span class="meal-kcal">цель 7 500</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">7 500 шагов</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">ориентир 7 500</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Можно разделить прогулку на несколько коротких выходов.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Укажи фактическое число шагов, если оно известно.</div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="day-col light" data-date="2026-12-13">
+      <div class="day-label">Воскресенье, 13 декабря<span class="day-sub">лёгкий день</span></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-mob"></span>Утро · Разминка</div>
+          <div class="meal-title">Запястья и плечи</div><span class="meal-kcal">40 сек</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Запястья и плечи</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">40 сек</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Мягко разомни запястья. Потяни ладонь от себя и к себе по 15 секунд.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Добавь 10 секунд спокойных вращений плечами.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">По желанию начни с привычной йоги или тай-чи. Если утром пропустил разминку, сделай её перед силовым подходом.</div></div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-pull"></span>Когда удобно · Турник</div>
+          <div class="meal-title">Вис на перекладине (H0)</div><span class="meal-kcal">1 × 10 сек</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Вис на перекладине (H0)</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">1 × 10 сек</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Возьмись за перекладину сверху на ширине плеч. Обхвати её большими пальцами.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Держи руки прямыми, опусти плечи от ушей и дыши ровно.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Если тяжело, оставь носки на полу или на устойчивой опоре. Сходи с перекладины плавно.</div></div>
+          <div class="recipe-note">Опора носками подходит с начала подхода.</div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-kb"></span>Когда угодно · Гиревой трек</div>
+          <div class="meal-title">Шарнир у стены без веса</div><span class="meal-kcal">1 × 8</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">Шарнир у стены без веса</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">1 × 8</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Встань спиной к стене на небольшом расстоянии от неё. Стопы на ширине таза, колени мягкие.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Отведи таз назад до касания стены. Держи спину нейтрально.</div></div>
+          <div class="recipe-step"><div class="recipe-num">3</div><div class="recipe-text">Плавно выпрямись. При дискомфорте сократи амплитуду, при боли закончи подход.</div></div>
+        </div>
+      </div></div>
+      <div class="flip-wrap" onclick="openCard(this)"><div class="flip-inner">
+        <div class="card-front">
+          <div class="meal-type"><span class="meal-type-dot dot-steps"></span>За день · Шаги</div>
+          <div class="meal-title">7 500 шагов</div><span class="meal-kcal">цель 7 500</span><div class="flip-hint">↻ детали</div>
+        </div>
+        <div class="card-back">
+          <div class="back-title">7 500 шагов</div>
+          <div class="portion-row"><span class="portion-name">На сегодня</span><span class="portion-amount">ориентир 7 500</span></div>
+          <div class="recipe-divider"></div>
+          <div class="recipe-step"><div class="recipe-num">1</div><div class="recipe-text">Можно разделить прогулку на несколько коротких выходов.</div></div>
+          <div class="recipe-step"><div class="recipe-num">2</div><div class="recipe-text">Укажи фактическое число шагов, если оно известно.</div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+<section class="section" id="progress">
+  <div class="info-card">
+    <h2>Объём на неделю 28</h2>
+    <p class="recipe-note">Цель — одна короткая сессия. Оставь запас и сокращай подход, если движение даётся тяжело.</p>
+    <div class="recipe-divider"></div>
+    <div class="portion-row"><span class="portion-name">P1 · Отжимания</span><span class="portion-amount">Пн и пт · 1 × 4–6 · сб · 1 × 3</span></div>
+    <div class="portion-row"><span class="portion-name">H0 · Вис</span><span class="portion-amount">Вт, ср и чт · 1 × 10–15 сек · вс · 1 × 10 сек</span></div>
+    <div class="portion-row"><span class="portion-name">KB1 · Гиревой трек</span><span class="portion-amount">Пн, ср, пт · становая до 1 × 6 · остальные дни · шарнир 1 × 8</span></div>
+    <div class="recipe-divider"></div>
+    <p class="recipe-note">Следующий ориентир — стабильно повторить короткую сессию, прежде чем добавлять объём. Отметь, какой подход удалось сделать и как он дался.</p>
+  </div>
+</section>
+
+<section class="section" id="tech">
+  <div class="info-card">
+    <h2>Техника недели</h2>
+    <div class="recipe-divider"></div>
+
+    <div class="cook-block">
+      <h3>Отжимания от высокой опоры или стены</h3>
+      <div class="ex-figure">
+        <div class="ex-phase">
+          <svg width="156" height="118" viewBox="0 0 156 118" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="104" x2="150" y2="104" stroke="#4f9dd9" stroke-width="3"/>
+            <line x1="84" y1="48" x2="150" y2="48" stroke="#4f9dd9" stroke-width="3"/>
+            <line x1="140" y1="48" x2="140" y2="104" stroke="#4f9dd9" stroke-width="3"/>
+            <line x1="20" y1="102" x2="92" y2="62" stroke="#8b9bab" stroke-width="2.6"/>
+            <circle cx="101" cy="57" r="6.5" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="92" y1="62" x2="96" y2="50" stroke="#8b9bab" stroke-width="2.6"/>
+            <circle cx="20" cy="102" r="2.6" fill="#8b9bab"/>
+            <circle cx="96" cy="50" r="2.4" fill="#8b9bab"/>
+          </svg>
+          <span class="cap">Вверху руки прямые, корпус ровный.</span>
+        </div>
+        <div class="ex-phase">
+          <svg width="156" height="118" viewBox="0 0 156 118" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="104" x2="150" y2="104" stroke="#4f9dd9" stroke-width="3"/>
+            <line x1="84" y1="48" x2="150" y2="48" stroke="#4f9dd9" stroke-width="3"/>
+            <line x1="140" y1="48" x2="140" y2="104" stroke="#4f9dd9" stroke-width="3"/>
+            <line x1="20" y1="102" x2="100" y2="68" stroke="#8b9bab" stroke-width="2.6"/>
+            <circle cx="109" cy="63" r="6.5" stroke="#8b9bab" stroke-width="2.6"/>
+            <polyline points="100,68 111,59 96,50" stroke="#8b9bab" stroke-width="2.6"/>
+            <circle cx="20" cy="102" r="2.6" fill="#8b9bab"/>
+            <circle cx="96" cy="50" r="2.4" fill="#8b9bab"/>
+            <line x1="58" y1="34" x2="80" y2="46" stroke="#e0a04e" stroke-width="2.4"/>
+            <polyline points="71.1,45.7 80,46 74.9,38.7" stroke="#e0a04e" stroke-width="2.4"/>
+          </svg>
+          <span class="cap">Внизу локти под углом около 45°.</span>
+        </div>
+      </div>
+      <div class="cook-step"><div class="step-num">1</div><div class="step-text">Разомни запястья. Поставь ладони на ширине плеч на высокую устойчивую опору или стену.</div></div>
+      <div class="cook-step"><div class="step-num">2</div><div class="step-text">Держи корпус прямо. Опускай грудь к опоре, направляя локти под углом около 45°.</div></div>
+      <div class="cook-step"><div class="step-num">3</div><div class="step-text">Выдыхай на подъёме. Закончи подход с запасом.</div></div>
+    </div>
+
+    <div class="cook-block">
+      <h3>Вис на перекладине с опорой носками по необходимости</h3>
+      <div class="ex-figure">
+        <div class="ex-phase">
+          <svg width="86" height="150" viewBox="0 0 86 150" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="18" x2="80" y2="18" stroke="#4f9dd9" stroke-width="3"/>
+            <circle cx="32" cy="18" r="2.6" fill="#8b9bab"/>
+            <circle cx="54" cy="18" r="2.6" fill="#8b9bab"/>
+            <line x1="32" y1="18" x2="38" y2="45" stroke="#8b9bab" stroke-width="2.5"/>
+            <line x1="54" y1="18" x2="48" y2="45" stroke="#8b9bab" stroke-width="2.5"/>
+            <circle cx="43" cy="40" r="7" stroke="#8b9bab" stroke-width="2.5"/>
+            <line x1="43" y1="47" x2="43" y2="99" stroke="#8b9bab" stroke-width="2.5"/>
+            <line x1="43" y1="99" x2="38" y2="136" stroke="#8b9bab" stroke-width="2.5"/>
+            <line x1="43" y1="99" x2="48" y2="136" stroke="#8b9bab" stroke-width="2.5"/>
+          </svg>
+          <span class="cap">Пассивный вис: прямые руки, плечи от ушей, тело спокойно висит</span>
+        </div>
+      </div>
+      <div class="cook-step"><div class="step-num">1</div><div class="step-text">Возьмись за перекладину сверху на ширине плеч. Обхвати её большими пальцами.</div></div>
+      <div class="cook-step"><div class="step-num">2</div><div class="step-text">Держи руки прямыми, опусти плечи от ушей и дыши ровно.</div></div>
+      <div class="cook-step"><div class="step-num">3</div><div class="step-text">Если тяжело, оставь носки на полу или на устойчивой опоре. Сходи с перекладины плавно.</div></div>
+    </div>
+
+    <div class="cook-block">
+      <h3>Становая тяга с гирей 12 кг</h3>
+      <div class="ex-figure">
+        <div class="ex-phase">
+          <svg width="156" height="118" viewBox="0 0 156 118" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="104" x2="150" y2="104" stroke="#4f9dd9" stroke-width="3"/>
+            <circle cx="64" cy="93" r="8" stroke="#d97a6c" stroke-width="2.6"/>
+            <path d="M58 87 q6 -8 12 0" stroke="#d97a6c" stroke-width="2.6"/>
+            <circle cx="44" cy="42" r="7" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="50" y1="46" x2="84" y2="62" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="84" y1="62" x2="76" y2="86" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="76" y1="86" x2="72" y2="104" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="52" y1="48" x2="62" y2="82" stroke="#8b9bab" stroke-width="2.6"/>
+            <path d="M92 56 l10 4 M92 62 l10 -2" stroke="#d97a6c" stroke-width="2.2"/>
+            <text x="105" y="62" fill="#d97a6c" font-size="8.5" text-anchor="start" font-family="DM Sans">таз назад</text>
+          </svg>
+          <span class="cap">Внизу отведи таз назад. Ручка над серединой стопы.</span>
+        </div>
+        <div class="ex-phase">
+          <svg width="156" height="118" viewBox="0 0 156 118" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="104" x2="150" y2="104" stroke="#4f9dd9" stroke-width="3"/>
+            <circle cx="64" cy="22" r="7" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="64" y1="29" x2="64" y2="66" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="64" y1="66" x2="58" y2="104" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="64" y1="66" x2="70" y2="104" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="64" y1="36" x2="52" y2="68" stroke="#8b9bab" stroke-width="2.6"/>
+            <path d="M46 70 q6 -7 12 0" stroke="#d97a6c" stroke-width="2.6"/>
+            <circle cx="52" cy="77" r="7" stroke="#d97a6c" stroke-width="2.6"/>
+            <text x="114" y="52" fill="#e0a04e" font-size="8.5" text-anchor="middle" font-family="DM Sans">ягодицы сжаты</text>
+            <text x="114" y="64" fill="#e0a04e" font-size="8.5" text-anchor="middle" font-family="DM Sans">без прогиба</text>
+            <text x="12" y="16" fill="#6cc08b" font-size="10" text-anchor="start" font-family="DM Sans">✓ верх</text>
+          </svg>
+          <span class="cap">Вверху стой ровно. Гиря у бёдер.</span>
+        </div>
+      </div>
+      <div class="cook-step"><div class="step-num">1</div><div class="step-text">Поставь гирю между стопами. Отведи таз назад и возьмись за ручку двумя руками.</div></div>
+      <div class="cook-step"><div class="step-num">2</div><div class="step-text">Толкнись стопами от пола и выпрямись. Веди гирю близко к ногам и держи спину нейтрально.</div></div>
+      <div class="cook-step"><div class="step-num">3</div><div class="step-text">Отведи таз назад и мягко опусти гирю на пол. Остановись, если спина округляется или появляется боль.</div></div>
+    </div>
+
+    <div class="cook-block">
+      <h3>Шарнир у стены без веса</h3>
+      <div class="ex-figure">
+        <div class="ex-phase">
+          <svg width="156" height="118" viewBox="0 0 156 118" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="104" x2="150" y2="104" stroke="#4f9dd9" stroke-width="3"/>
+            <line x1="92" y1="20" x2="92" y2="104" stroke="#4f9dd9" stroke-width="3"/>
+            <circle cx="44" cy="42" r="7" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="50" y1="46" x2="84" y2="62" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="84" y1="62" x2="76" y2="86" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="76" y1="86" x2="72" y2="104" stroke="#8b9bab" stroke-width="2.6"/>
+            <line x1="52" y1="48" x2="72" y2="78" stroke="#8b9bab" stroke-width="2.6"/>
+            <circle cx="88" cy="62" r="2.6" fill="#e0a04e"/>
+            <path d="M106 62 h-8 M102 58 l-4 4 4 4" stroke="#e0a04e" stroke-width="2"/>
+            <text x="128" y="52" fill="#e0a04e" font-size="8.5" text-anchor="middle" font-family="DM Sans">таз</text>
+            <text x="128" y="63" fill="#e0a04e" font-size="8.5" text-anchor="middle" font-family="DM Sans">до стены</text>
+            <text x="40" y="96" fill="#e0a04e" font-size="8.5" text-anchor="middle" font-family="DM Sans">колени мягкие</text>
+            <text x="12" y="16" fill="#6cc08b" font-size="10" text-anchor="start" font-family="DM Sans">✓ шарнир</text>
+          </svg>
+          <span class="cap">Таз касается стены. Колени мягкие, спина нейтральна.</span>
+        </div>
+      </div>
+      <div class="cook-step"><div class="step-num">1</div><div class="step-text">Встань спиной к стене на небольшом расстоянии от неё. Стопы на ширине таза, колени мягкие.</div></div>
+      <div class="cook-step"><div class="step-num">2</div><div class="step-text">Отведи таз назад до касания стены. Держи спину нейтрально.</div></div>
+      <div class="cook-step"><div class="step-num">3</div><div class="step-text">Плавно выпрямись. При дискомфорте сократи амплитуду, при боли закончи подход.</div></div>
+    </div>
+
+    <div class="warn-box">При боли или потере контроля закончи подход.</div>
+  </div>
+</section>
+
+<div id="ptr" aria-hidden="true">
+  <svg viewBox="0 0 44 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect id="ptr-bar" x="6" y="40" width="32" height="5" rx="2.5" fill="#4f9dd9"/>
+    <circle id="ptr-head" cx="22" cy="56" r="6" fill="#e0a04e" opacity="0"/>
+  </svg>
+</div>
+
+<div id="card-modal" onclick="if(event.target===this)closeModal()">
+  <div id="card-modal-inner"></div>
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+  function openCard(el) {
+    const back = el.querySelector('.card-back').innerHTML;
+    document.getElementById('card-modal-inner').innerHTML =
+      '<button class="modal-close" onclick="closeModal()">✕</button>' + back;
+    document.getElementById('card-modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('card-modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  (function organizeDays() {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const grid = document.querySelector('.days-grid');
+    const cols = Array.from(grid.querySelectorAll('.day-col'));
+    const past = [], present = [], future = [];
+    cols.forEach(col => {
+      const d = col.dataset.date;
+      if (!d) { future.push(col); return; }
+      if (d < todayStr) past.push(col);
+      else if (d === todayStr) present.push(col);
+      else future.push(col);
+    });
+    present.forEach(col => {
+      col.classList.add('today');
+      const label = col.querySelector('.day-label');
+      if (label) label.insertAdjacentHTML('beforeend', '<span class="today-badge">Сегодня</span>');
+    });
+    past.forEach(col => col.classList.add('past'));
+    cols.forEach(c => c.remove());
+    [...present, ...future].forEach(c => grid.appendChild(c));
+    if (past.length > 0) {
+      const sep = document.createElement('div');
+      sep.className = 'past-header';
+      sep.textContent = 'Прошедшие дни';
+      grid.appendChild(sep);
+      past.forEach(c => grid.appendChild(c));
+    }
+  })();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/push_pull-ups/sw.js', { scope: '/push_pull-ups/' });
+  }
+  (function () {
+    const ptr = document.getElementById('ptr');
+    if (!ptr) return;
+    const head = document.getElementById('ptr-head');
+    const THRESHOLD = 82;
+    let startY = 0, delta = 0, active = false;
+    function draw(p) {
+      ptr.style.top = (-76 + p * 90) + 'px';
+      ptr.style.opacity = Math.min(p * 2.5, 1);
+      head.style.opacity = Math.max(0, (p - 0.5) / 0.5);
+    }
+    function retract() {
+      ptr.style.transition = 'top .28s ease, opacity .22s ease';
+      ptr.style.top = '-76px'; ptr.style.opacity = '0';
+      setTimeout(() => { ptr.style.cssText = ''; head.style.opacity = '0'; }, 300);
+    }
+    document.addEventListener('touchstart', e => {
+      if (window.scrollY !== 0) return;
+      startY = e.touches[0].clientY; active = true;
+      ptr.style.cssText = 'transition:none';
+    }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      if (!active) return;
+      delta = Math.max(0, e.touches[0].clientY - startY);
+      draw(Math.min(delta / THRESHOLD, 1));
+    }, { passive: true });
+    document.addEventListener('touchend', () => {
+      if (!active) return; active = false;
+      if (delta > THRESHOLD) { location.reload(); } else { retract(); }
+      delta = 0;
+    });
+  })();
+</script>
+
+<script type="module" src="../../assets/tracker.js"></script>
+</body>
+</html>
