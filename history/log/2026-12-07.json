@@ -1,0 +1,44 @@
+{
+  "week_start": "2026-12-07",
+  "entries": [
+    {
+      "date": "2026-12-11",
+      "window": "своё",
+      "block": "custom",
+      "exercise": "Повисел 3 раза по 10-15 секунд",
+      "planned": "",
+      "done": 1,
+      "actual": "",
+      "felt": "",
+      "note": "",
+      "updated_at": "2026-12-12T18:53:38.484Z",
+      "device": "phone"
+    },
+    {
+      "date": "2026-12-12",
+      "window": "своё",
+      "block": "custom",
+      "exercise": "Вис на перекладине один раз 20 секунд",
+      "planned": "",
+      "done": 1,
+      "actual": "",
+      "felt": "",
+      "note": "",
+      "updated_at": "2026-12-12T18:54:02.163Z",
+      "device": "phone"
+    },
+    {
+      "date": "2026-12-13",
+      "window": "когда удобно",
+      "block": "pull",
+      "exercise": "Вис на перекладине (H0)",
+      "planned": "1 × 10 сек",
+      "done": 0,
+      "actual": "",
+      "felt": "",
+      "note": "",
+      "updated_at": "2026-12-12T18:53:50.705Z",
+      "device": "phone"
+    }
+  ]
+}
