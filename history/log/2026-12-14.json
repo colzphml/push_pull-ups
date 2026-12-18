@@ -1,0 +1,31 @@
+{
+  "week_start": "2026-12-14",
+  "entries": [
+    {
+      "date": "2026-12-16",
+      "window": "день",
+      "block": "steps",
+      "exercise": "7 500 шагов",
+      "planned": "цель 7 500",
+      "done": 1,
+      "actual": "",
+      "felt": "",
+      "note": "",
+      "updated_at": "2026-12-18T06:44:54.565Z",
+      "device": "phone"
+    },
+    {
+      "date": "2026-12-17",
+      "window": "день",
+      "block": "steps",
+      "exercise": "7 500 шагов",
+      "planned": "цель 7 500",
+      "done": 1,
+      "actual": "",
+      "felt": "",
+      "note": "",
+      "updated_at": "2026-12-18T06:44:57.370Z",
+      "device": "phone"
+    }
+  ]
+}
