@@ -4,3 +4,4 @@ profile.json
 .superpowers/
 IMG_*.mov
 *.mov
+/scripts/__pycache__/

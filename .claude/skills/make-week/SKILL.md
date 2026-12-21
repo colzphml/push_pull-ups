@@ -40,7 +40,7 @@ sqlite3 history/training.db "SELECT date,block,exercise,planned,actual,card_titl
 0. **Сначала подтянуть репозиторий:** `git pull --rebase origin main`.
    Отметки трекер пишет прямо в `main` через GitHub API, минуя рабочее дерево — без этого
    шага файла лога в локальном чекауте просто нет, и весь разбор факта тихо выродится
-   в «данных нет». По той же причине `git pull --rebase` нужен и перед финальным `git push`.
+   в «данных нет». Повторный `pull --rebase` перед push выполняет команда `publish`.
 
 1. Прочитать `history/log/<дата_начала_прошлой_недели>.json`, если файл есть.
 
@@ -127,7 +127,7 @@ sqlite3 history/training.db "SELECT date,block,exercise,planned,actual,card_titl
   Шаги остаются и в лёгкие дни (ходьба — не тренировка). В hitDays трекера не входят.
 
 ## ШАГ 5 — Создать HTML недели
-**Имя:** `weeks/2026/week_YYYY-MM-DD.html` (YYYY-MM-DD = понедельник).
+**Имя:** `weeks/YYYY/week_YYYY-MM-DD.html` (YYYY-MM-DD = понедельник). Папку определяет год понедельника.
 - Скопируй структуру и стили из последней недели (эталон логики — `weeks/2026/week_2026-08-10.html`,
   НЕ изобретай дизайн): тема, точки `dot-pull/dot-push/dot-mob/dot-cold` (циан `#5ec8d8`)
   и `dot-steps` (зелёный `#6cc08b`) + баннер `.steps-banner`, nav (Дни/Прогрессия/Техника),
@@ -144,7 +144,7 @@ sqlite3 history/training.db "SELECT date,block,exercise,planned,actual,card_titl
 ```bash
 sqlite3 history/training.db "
 INSERT INTO training_weeks (week_start,week_end,filename,push_level,pull_level,focus,summary)
-VALUES ('YYYY-MM-DD','YYYY-MM-DD','weeks/2026/week_YYYY-MM-DD.html','P?','H?','фокус','краткий итог');"
+VALUES ('YYYY-MM-DD','YYYY-MM-DD','weeks/YYYY/week_YYYY-MM-DD.html','P?','H?','фокус','краткий итог');"
 # ВАЖНО: НЕ last_insert_rowid() — это новый процесс sqlite3, он вернёт 0!
 WEEK_ID=$(sqlite3 history/training.db "SELECT id FROM training_weeks WHERE week_start='YYYY-MM-DD';")
 # по каждому блоку дня:
@@ -157,16 +157,16 @@ VALUES ($WEEK_ID,'YYYY-MM-DD','утро','pull','вис (сразу после �
 При вставке строк в `exercise_log` заполнять `card_title` — **дословно тот текст, что стоит
 в `.meal-title` карточки этого упражнения**, без пометок варианта дня.
 
-`card_title` обязан быть уникален в пределах `date + block + window`: если один блок идёт
-в день дважды (например отжимания днём и вечером), у карточек должны быть разные названия
-либо разные окна — иначе отметки затрут друг друга ещё в браузере. Пометки («бонус»,
+`card_title` обязан быть уникален в пределах `date + block`: если один блок идёт
+в день дважды (например отжимания днём и вечером), используй разные названия карточек.
+Импорт связывает записи по `date + block + card_title`, даже если окна разные. Пометки («бонус»,
 «сразу после йоги») по-прежнему идут в `exercise` и в `.meal-type`, но не в `card_title`:
 это ключ связи с отметками трекера, он обязан совпадать с карточкой символ в символ.
 
 ## ШАГ 7 — Обновить index.html
 Добавь карточку новой недели ПЕРВОЙ в `.menu-list`:
 ```html
-<a class="menu-card" href="weeks/2026/week_YYYY-MM-DD.html">
+<a class="menu-card" href="weeks/YYYY/week_YYYY-MM-DD.html">
   <div class="menu-card-left">
     <div class="week">Неделя [дата] · №N</div>
     <div class="days">[push-уровень] · [pull-уровень] · [фокус/особенности]</div>
@@ -178,12 +178,21 @@ VALUES ($WEEK_ID,'YYYY-MM-DD','утро','pull','вис (сразу после �
 ## ШАГ 8 — Обновить profile.json при смене уровней/рекордов
 Если перешли уровень — обнови `push.level`/`pull.level`/`cold.level` и `updated`.
 
-## ШАГ 9 — Git
-```bash
-git add weeks/ index.html history/training.db
-git commit -m "Неделя [период]: [push/pull-уровни, фокус]"
-git push origin main   # если remote настроен
-```
+## ШАГ 9 — Проверка и публикация
+
+1. После создания HTML, SQLite и index запусти `python3 scripts/make_week.py check YYYY-MM-DD`.
+2. Исправь ошибки и повтори проверку до успешного результата.
+3. Проведи независимое ревью недели после успешной проверки.
+4. Исправь замечания и повтори проверку и независимое ревью.
+5. Добавь в commit только три файла: HTML новой недели, `history/training.db` и `index.html`.
+6. Создай commit после успешной проверки и независимого ревью.
+7. Запусти `python3 scripts/make_week.py publish YYYY-MM-DD`.
+
+`publish` повторяет check, выполняет `pull --rebase` и сверяет изменения tracker-лога и артефактов.
+Затем команда выполняет push, ждёт Pages и проверяет байты двух страниц.
+Если ожидание прервано после push, сохрани SHA из сообщения команды.
+Для повторной проверки запусти `python3 scripts/make_week.py pages YYYY-MM-DD --commit SHA`.
+`pages` только читает данные; без `--commit` команда проверяет HEAD.
 
 ## ШАГ 10 — Итог пользователю
 ```

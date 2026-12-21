@@ -63,3 +63,11 @@ node --test tests/*.test.js   # маска обязательна: `node --test 
 
 ## GitHub Pages
 https://colzphml.github.io/push_pull-ups/ — Settings → Pages → Source: `main / (root)`.
+
+## Проверка и публикация недели
+
+После подготовки недели запусти `python3 scripts/make_week.py check YYYY-MM-DD`.
+После успешной проверки и независимого ревью создай commit трёх файлов недели.
+Запусти `python3 scripts/make_week.py publish YYYY-MM-DD` для публикации и проверки Pages.
+После прерванного ожидания используй `python3 scripts/make_week.py pages YYYY-MM-DD --commit SHA`.
+Сохрани SHA из сообщения после push. Без `--commit` проверка использует HEAD.
