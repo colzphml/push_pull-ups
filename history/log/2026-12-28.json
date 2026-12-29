@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-29",
+      "window": "когда угодно",
+      "block": "kb",
+      "exercise": "Шарнир у стены без веса",
+      "planned": "1 × 8",
+      "done": 1,
+      "actual": "",
+      "felt": "",
+      "note": "",
+      "updated_at": "2026-12-29T13:48:16.528Z",
+      "device": "phone"
+    },
+    {
+      "date": "2026-12-29",
       "window": "когда удобно",
       "block": "pull",
       "exercise": "Вис на перекладине (H0)",
