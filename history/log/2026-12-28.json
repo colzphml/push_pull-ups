@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-29",
+      "window": "день",
+      "block": "steps",
+      "exercise": "7 500 шагов",
+      "planned": "цель 7 500",
+      "done": 1,
+      "actual": "",
+      "felt": "",
+      "note": "",
+      "updated_at": "2026-12-29T16:05:17.844Z",
+      "device": "phone"
+    },
+    {
+      "date": "2026-12-29",
       "window": "когда угодно",
       "block": "kb",
       "exercise": "Шарнир у стены без веса",
